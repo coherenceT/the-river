@@ -123,6 +123,12 @@
             border-bottom: 2px solid var(--light-blue);
         }
 
+        h3 {
+            color: var(--dark-blue);
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
         .hero {
             text-align: center;
             padding: 2rem 1rem;
@@ -200,6 +206,7 @@
         .module-card h3 {
             color: var(--dark-blue);
             margin-bottom: 0.5rem;
+            margin-top: 0;
         }
 
         .module-card p {
@@ -272,6 +279,7 @@
         .stat-card h3 {
             color: var(--dark-blue);
             margin-bottom: 0.5rem;
+            margin-top: 0;
         }
 
         .stat-card .number {
@@ -335,13 +343,16 @@
         }
 
         .vlog-thumbnail {
-            height: 180px;
-            background-color: var(--light-blue);
+            background: linear-gradient(135deg, var(--light-blue), var(--medium-blue));
+            height: 200px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+        }
+
+        .vlog-thumbnail i {
             font-size: 3rem;
+            color: white;
         }
 
         .vlog-content {
@@ -351,27 +362,28 @@
         .vlog-content h3 {
             color: var(--dark-blue);
             margin-bottom: 0.5rem;
+            margin-top: 0;
         }
 
         .vlog-content p {
             color: var(--text-color);
-            font-size: 0.9rem;
             margin-bottom: 1rem;
+            font-size: 0.9rem;
         }
 
         .vlog-meta {
             display: flex;
-            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.85rem;
             color: var(--medium-blue);
-            font-size: 0.8rem;
         }
 
         footer {
-            background: linear-gradient(135deg, var(--milky-blue), var(--milky-white));
-            padding: 2rem 1rem;
+            background: linear-gradient(135deg, var(--milky-white), var(--milky-blue));
+            padding: 2rem;
             text-align: center;
-            margin-top: 2rem;
-            border-top: 1px solid var(--light-blue);
+            margin-top: 3rem;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
         }
 
         .footer-content {
@@ -382,24 +394,83 @@
         .footer-links {
             display: flex;
             justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
             flex-wrap: wrap;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
         }
 
         .footer-links a {
-            color: var(--medium-blue);
+            color: var(--dark-blue);
             text-decoration: none;
+            font-weight: 600;
             transition: color 0.3s ease;
         }
 
         .footer-links a:hover {
-            color: var(--dark-blue);
+            color: var(--medium-blue);
         }
 
         .copyright {
             color: var(--medium-blue);
             font-size: 0.9rem;
+        }
+
+        .case-study-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .case-study-box h3 {
+            color: #856404;
+            margin-top: 0;
+        }
+
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .finding-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--medium-blue);
+        }
+
+        .finding-card h4 {
+            color: var(--dark-blue);
+            margin-bottom: 0.8rem;
+        }
+
+        .protocol-list {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .protocol-list ol {
+            margin-left: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .protocol-list li {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .highlight-box {
+            background-color: #e7f3ff;
+            border-left: 4px solid var(--dark-blue);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
         }
 
         @media (max-width: 768px) {
@@ -426,8 +497,13 @@
                 justify-content: center;
             }
             
-            .module-list, .dashboard-stats, .badges, .vlog-grid {
+            .module-list, .dashboard-stats, .badges, .vlog-grid, .findings-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
             }
         }
     </style>
@@ -442,6 +518,7 @@
         <nav>
             <button class="nav-btn active" data-section="home">Home</button>
             <button class="nav-btn" data-section="learn">Learn</button>
+            <button class="nav-btn" data-section="case-study">Case Study</button>
             <button class="nav-btn" data-section="report">Report</button>
             <button class="nav-btn" data-section="dashboard">Dashboard</button>
             <button class="nav-btn" data-section="resources">Resources</button>
@@ -467,6 +544,11 @@
                 <h3>Welcome to River Ranger</h3>
                 <p>Our mission is to educate, engage, and empower citizens to monitor and protect local waterways. By becoming a River Ranger, you'll learn how to assess water quality, identify pollution sources, and contribute valuable data to conservation efforts.</p>
             </div>
+
+            <div class="highlight-box">
+                <h3>Featured Case Study: Pietermaritzburg Current Makers</h3>
+                <p>Discover how a group of dedicated researchers studied the river behind Cascades Lifestyle Centre in Pietermaritzburg over three months, using advanced water quality testing techniques to monitor environmental health and identify pollution sources. <strong>Learn more in our Case Study section!</strong></p>
+            </div>
         </section>
 
         <section id="learn" class="section">
@@ -490,6 +572,73 @@
                     <h3>Module 4: Safety Measures</h3>
                     <p>Stay safe while conducting river observations and assessments.</p>
                 </div>
+            </div>
+        </section>
+
+        <section id="case-study" class="section">
+            <h2>Pietermaritzburg Current Makers: Case Study</h2>
+            
+            <div class="case-study-box">
+                <h3>Project Overview</h3>
+                <p>The Pietermaritzburg Current Makers conducted a comprehensive three-month study of the river behind Cascades Lifestyle Centre in Pietermaritzburg. This case study demonstrates real-world application of water quality testing and environmental monitoring techniques.</p>
+            </div>
+
+            <h3>Introduction</h3>
+            <p>Rivers are vital to our environment and understanding their health is key. The research team studied the river behind Cascades Lifestyle Centre in Pietermaritzburg over three months to monitor its water quality. Using the Mini SASS kit for regular tests and the Water Can kit for a one-time analysis, they recorded environmental impacts, geographical features, and natural observations.</p>
+
+            <h3>Testing Protocols</h3>
+            <div class="protocol-list">
+                <ol>
+                    <li><strong>Site Selection:</strong> Chose safe and easy spots along the river to test</li>
+                    <li><strong>Visual Assessment:</strong> Looked at the water's color, smell and flow</li>
+                    <li><strong>Sample Collection:</strong> Collected water samples in clean bottles and recorded the date and place on each</li>
+                    <li><strong>Physical Testing:</strong> Tested the water's temperature and clarity</li>
+                    <li><strong>Biological Analysis:</strong> Using Mini SASS, examined the small creatures living in the water</li>
+                    <li><strong>Data Recording:</strong> Wrote down all results and compared them from each site</li>
+                    <li><strong>Safety & Cleanup:</strong> Washed hands and cleaned all tools after testing</li>
+                </ol>
+            </div>
+
+            <h3>Key Findings</h3>
+            <div class="findings-grid">
+                <div class="finding-card">
+                    <h4><i class="fas fa-trash"></i> Environmental Pollution</h4>
+                    <p>Litter was found in and around the river, including Coke bottles, plastic waste, and small glass bottles. These materials are harmful to the environment and negatively affect both water quality and aquatic life.</p>
+                </div>
+                <div class="finding-card">
+                    <h4><i class="fas fa-droplet"></i> Water Quality</h4>
+                    <p>Chemical test results showed relatively clean water in terms of chemical contamination. Nitrate and nitrite levels were close to zero, and phosphate levels ranged between 0–10 ppm, indicating low levels of chemical pollutants.</p>
+                </div>
+                <div class="finding-card">
+                    <h4><i class="fas fa-cloud-rain"></i> Weather Impact</h4>
+                    <p>After three days of continuous rain, the river's water level rose noticeably and appeared brown and muddy. The water had a slightly unpleasant, earthy smell with visible signs of pollution including floating litter and algae.</p>
+                </div>
+                <div class="finding-card">
+                    <h4><i class="fas fa-microscope"></i> Bacterial Analysis</h4>
+                    <p>Water quality tests revealed pink spots indicating bacterial growth, proving the water has germs and is not clean or safe to use. The water sample turned black, showing pollution and harmful substances.</p>
+                </div>
+            </div>
+
+            <h3>Suggestions for Improvement</h3>
+            <div class="module-card">
+                <h3>Long-term Sustainability Measures</h3>
+                <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li>Maintain signage and bins along the watercourse</li>
+                    <li>Provide ongoing educational updates on website and social media</li>
+                    <li>Ensure plant maintenance to help vegetation continue to thrive</li>
+                    <li>Establish community monitoring programs</li>
+                    <li>Work with local authorities on pollution prevention</li>
+                </ul>
+            </div>
+
+            <h3>Final Takeaway</h3>
+            <div class="highlight-box">
+                <p>The Pietermaritzburg Current Makers realized that while many studies have been conducted on river health, the key to making a difference is <strong>community involvement</strong>. They aim to inspire everyone to become a River Ranger—joining a community of water protectors dedicated to preserving our rivers for future generations. By engaging young children in upper primary school and reaching university students, they focus on building a strong foundation from the ground up. The mission is clear: educate, engage, and empower citizens to monitor and protect local waterways.</p>
+            </div>
+
+            <h3>References</h3>
+            <div class="module-card">
+                <p><strong>Mokgalaka-Fleischmann, N.S., et al., 2024.</strong> Microplastic occurrence and fate in the South African freshwater, marine, and terrestrial environments. <em>Environmental Systems Research</em>, 13(1), pp.1–14. Available at: <a href="https://environmentalsystemsresearch.springeropen.com/articles/10.1186/s40068-024-00389-w" target="_blank">https://environmentalsystemsresearch.springeropen.com/articles/10.1186/s40068-024-00389-w</a></p>
             </div>
         </section>
 
@@ -668,7 +817,7 @@
                 <a href="#">Contact Us</a>
                 <a href="#">FAQ</a>
             </div>
-            <p class="copyright">&copy; 2023 River Ranger. All rights reserved.</p>
+            <p class="copyright">&copy; 2025 River Ranger. All rights reserved.</p>
         </div>
     </footer>
 
@@ -713,3 +862,4 @@
     </script>
 </body>
 </html>
+
