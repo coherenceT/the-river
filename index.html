@@ -518,6 +518,7 @@
         <nav>
             <button class="nav-btn active" data-section="home">Home</button>
             <button class="nav-btn" data-section="learn">Learn</button>
+            <button class="nav-btn" data-section="report">Report</button>
             <button class="nav-btn" data-section="dashboard">Dashboard</button>
             <button class="nav-btn" data-section="resources">Resources</button>
         </nav>
@@ -616,6 +617,31 @@
     <div class="progress-info">
         <p><strong>Tip:</strong> Complete all four modules to earn your <em>Junior River Ranger Certificate</em>. Advanced modules will unlock once you finish the basics!</p>
     </div>
+</section>
+
+<section id="report" class="section">
+    <h2>Report a River</h2>
+    <p>Use this form to submit your river observations. Your data helps us monitor and protect our waterways.</p>
+
+    <form id="observation-form">
+        <div class="form-group">
+            <label for="river-name">River Name:</label>
+            <input type="text" id="river-name" name="river-name" required>
+        </div>
+        <div class="form-group">
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location" required>
+        </div>
+        <div class="form-group">
+            <label for="date">Date of Observation:</label>
+            <input type="date" id="date" name="date" required>
+        </div>
+        <div class="form-group">
+            <label for="observations">Observations:</label>
+            <textarea id="observations" name="observations" placeholder="Describe what you observed (water clarity, pollution, wildlife, etc.)" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit Report</button>
+    </form>
 </section>
 
        <section id="case-study" class="section">
@@ -868,10 +894,9 @@
         // Form submission
         document.getElementById('observation-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            alert('Thank you for your observation! Your data has been submitted.');
+            alert('Well done you have reported the river');
             this.reset();
         });
     </script>
 </body>
 </html>
-
